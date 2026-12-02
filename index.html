@@ -1,1089 +1,501 @@
-<title>Portfolio Guillaume Le Gat</title>
-<meta content="cover" name="claude:viewport-fit-sides"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap" rel="stylesheet"/>
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guillaume Le Gat, développeur C++ moteur et gameplay</title>
+<meta name="description" content="Portfolio de Guillaume Le Gat, développeur C++ moteur et gameplay : moteur Vulkan, jeux Unity et Unreal, études de cas et CV.">
+<meta name="theme-color" content="#07080c">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/drift-loop.jpg" as="image">
 <style>
-:root {
-  color-scheme: dark;
-  --night: #15141c;
-  --night-up: #1e1c28;
-  --rule: #343140;
-  --paper: #efe9df;
-  --haze: #a19bab;
-  --drift: #ff4d6d;
-  --steel: #b9c6d8;
-  --furnace: #ff8a3d;
-  --mint: #79e2c0;
-  --stage: #1b1a24;
-  --grid: #24222f;
-  --solid: #5d596b;
-  --car: #ff8a3d;
-  --signal: #6fb7ff;
-  --good: #79e2c0;
-  --bad: #ff4d6d;
-  --surface: #1e1c28;
-  --tone: var(--paper);
-  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --size-body: 1.0625rem;
-  --size-lead: clamp(1.15rem, 1.6vw, 1.35rem);
-  --size-title: clamp(2.6rem, 7.5vw, 6rem);
-  --size-name: clamp(3.2rem, 13vw, 11rem);
+@font-face{font-family:"Unbounded";src:url(fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{
+  --night:#07080c;
+  --deep:#10121b;
+  --mist:#c9cede;
+  --white:#f4f5fa;
+  --dim:#8b91a6;
+  --accent:#ff2e63;
+  --display:"Unbounded",system-ui,sans-serif;
+  --text:"Instrument Sans",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--white);font:400 17px/1.6 var(--text);overflow-x:hidden}
+html[data-lang="fr"] [data-l="en"],html[data-lang="en"] [data-l="fr"]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--night);
-  color: var(--paper);
-  font-family: var(--font);
-  font-size: var(--size-body);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-a:hover { color: var(--tone); }
-:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
-video, img { display: block; max-width: 100%; }
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.07;background-size:160px;animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
-.display {
-  font-stretch: 125%;
-  font-weight: 850;
-  letter-spacing: -0.01em;
-  line-height: 0.9;
-  text-wrap: balance;
-}
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:18px;padding:18px var(--pad);background:linear-gradient(#07080cd9,#07080c00)}
+.top .who{margin-right:auto;font:700 14px/1.2 var(--display);letter-spacing:.02em;text-decoration:none}
+.top .who span{display:block;font:500 13px/1.3 var(--text);color:var(--dim);letter-spacing:0}
+.lang{display:flex;gap:2px;background:#ffffff14;border-radius:999px;padding:3px}
+.lang button{font:600 13px/1 var(--text);background:none;border:0;color:var(--mist);padding:8px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--white);color:var(--night)}
 
-.hero {
-  position: relative;
-  min-height: min(92vh, 860px);
-  display: grid;
-  overflow: hidden;
-  background: #000;
-}
-.hero video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.62;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(21, 20, 28, 0.55) 0%, rgba(21, 20, 28, 0) 30%, rgba(21, 20, 28, 0.2) 55%, var(--night) 100%);
-}
-.hero .wrap {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding-block: 22px 56px;
-}
-.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-size: 0.95rem; }
-.topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
-.lang { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid rgba(239, 233, 223, 0.5); border-radius: 999px; }
-.lang button { font: inherit; font-size: 0.8rem; font-weight: 700; padding: 3px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--paper); cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--paper); color: var(--night); }
-.topbar a { text-decoration: none; }
-.topbar a:hover { text-decoration: underline; color: var(--paper); }
-.hero h1 { font-size: var(--size-name); margin: 0 0 22px; align-self: end; }
-.hero-text { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; }
-.hero-text p { margin: 0; max-width: 34em; font-size: var(--size-lead); line-height: 1.45; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  border: 1px solid var(--paper);
-  background: transparent;
-  color: var(--paper);
-  font: inherit;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  cursor: pointer;
-}
-.button.solid { background: var(--paper); color: var(--night); }
-.button:hover { background: var(--paper); color: var(--night); }
-.button.solid:hover { background: var(--drift); border-color: var(--drift); color: var(--night); }
+.btn{display:inline-flex;align-items:center;gap:10px;font:650 15px/1 var(--text);padding:15px 22px;border-radius:999px;border:1px solid #ffffff38;background:#ffffff0d;color:var(--white);text-decoration:none;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{background:#ffffff1f;border-color:#ffffff70}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#0b0b10;box-shadow:0 0 0 0 var(--accent)}
+.btn.go:hover{box-shadow:0 0 34px -4px var(--accent)}
+.btn.small{padding:10px 16px;font-size:14px}
+.btn svg{width:16px;height:16px}
 
-.work { padding-block: 40px 24px; }
-.mosaic {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
+.rail{position:fixed;right:var(--pad);top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.rail a{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 13px/1 var(--text);color:#ffffff66;transition:color .3s}
+.rail a::after{content:"";width:18px;height:2px;background:currentColor;transition:width .3s,background .3s}
+.rail a.on{color:var(--white)}
+.rail a.on::after{width:42px;background:var(--rail,var(--white))}
+.rail a span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s}
+.rail:hover a span,.rail:focus-within a span{opacity:1;transform:none}
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(48px,9vh,110px);scroll-snap-align:start;overflow:hidden}
+.hero video,.hero .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 70% 30%,#07080c00 0%,#07080c80 55%,#07080cf2 100%),linear-gradient(#07080c00 50%,#07080c 100%)}
+.hero .inner{position:relative;z-index:2;max-width:1100px}
+.hero h1{margin:0;font:800 clamp(46px,8.6vw,150px)/.9 var(--display);letter-spacing:-.035em;text-transform:uppercase}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line > span{display:block}
+.hero .tag{margin:26px 0 0;font:500 clamp(19px,1.8vw,24px)/1.4 var(--text);max-width:34ch;color:var(--mist)}
+.hero .tag strong{color:var(--white);font-weight:650}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .note{margin-top:18px;font-size:15px;color:var(--dim)}
+.cue{position:absolute;z-index:2;right:var(--pad);bottom:clamp(48px,9vh,110px);font:500 13px var(--text);color:var(--dim);writing-mode:vertical-rl;letter-spacing:.08em}
+
+.chapter{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px var(--pad) 80px;scroll-snap-align:start;overflow:hidden;isolation:isolate}
+.ambient{position:absolute;inset:-15%;width:130%;height:130%;z-index:-2;filter:blur(70px) saturate(1.8);opacity:.7;transition:opacity 1.2s}
+.chapter::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 70% at 30% 50%,#07080c80,#07080cd0 80%),linear-gradient(#07080c 0%,#07080c00 18%,#07080c00 82%,#07080c 100%)}
+.stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:clamp(32px,5vw,80px);align-items:center;max-width:1400px;width:100%;margin:0 auto;padding-right:clamp(0px,7vw,120px)}
+.chapter.flip .stage{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr)}
+.chapter.flip .copy{order:2}
+.screen{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 40px 120px -30px var(--accent),0 0 0 1px #ffffff1a;transform:perspective(1600px) rotateY(-7deg) scale(.96);transition:transform 1.1s cubic-bezier(.2,.7,.1,1),box-shadow 1.1s}
+.chapter.flip .screen{transform:perspective(1600px) rotateY(7deg) scale(.96)}
+.chapter.in .screen{transform:perspective(1600px) rotateY(-3deg) scale(1)}
+.chapter.flip.in .screen{transform:perspective(1600px) rotateY(3deg) scale(1)}
+.screen video,.screen img{display:block;width:100%;height:100%;object-fit:cover}
+.screen img.zoom{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-2%,1%)}}
+.genre{margin:0 0 14px;font:600 15px/1.3 var(--text);color:var(--accent)}
+.copy h2{margin:0;font:800 clamp(38px,5vw,84px)/.95 var(--display);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.copy .sum{margin:22px 0 0;font-size:19px;line-height:1.5;color:var(--mist);max-width:40ch}
+.facts{margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15.5px;max-width:46ch}
+.facts dt{color:var(--dim)}
+.facts dd{margin:0;color:var(--white)}
+.copy .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.copy > *{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.1,1)}
+.chapter.in .copy > *{opacity:1;transform:none}
+.chapter.in .copy > :nth-child(2){transition-delay:.06s}
+.chapter.in .copy > :nth-child(3){transition-delay:.12s}
+.chapter.in .copy > :nth-child(4){transition-delay:.18s}
+.chapter.in .copy > :nth-child(5){transition-delay:.24s}
+
+.more{padding:120px var(--pad);max-width:1400px;margin:0 auto;scroll-snap-align:start}
+.more h2{margin:0 0 40px;font:800 clamp(30px,3.4vw,52px)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile{position:relative;padding:28px;border-radius:14px;background:linear-gradient(160deg,#ffffff12,#ffffff05);border:1px solid #ffffff14;overflow:hidden}
+.tile::before{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:var(--glow);filter:blur(60px);opacity:.35}
+.tile h3{position:relative;margin:0 0 10px;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.tile p{position:relative;margin:0;color:var(--mist)}
+.tile .btn{position:relative;margin-top:18px}
+.tile .state{position:relative;display:inline-block;margin-bottom:14px;font:600 13px/1 var(--text);padding:6px 10px;border-radius:999px;background:#ffffff14;color:var(--mist)}
+
+.portrait{border-radius:14px;overflow:hidden;box-shadow:0 40px 120px -30px var(--accent),0 0 0 1px #ffffff1a;max-width:440px}
+.portrait img{display:block;width:100%;height:auto}
+
+.finale{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 40px;scroll-snap-align:start;overflow:hidden;isolation:isolate}
+.finale::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 20% 70%,#ff2e6333,transparent 70%),radial-gradient(50% 50% at 85% 20%,#4cc9ff2b,transparent 70%)}
+.finale .genre{color:var(--mist)}
+.finale .mail{display:block;font:800 clamp(22px,6.1vw,104px)/1 var(--display);letter-spacing:-.04em;text-decoration:none;white-space:nowrap;background:linear-gradient(90deg,#fff 0%,#ffd1dc 45%,#bfe9ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.finale .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.finale .status{min-height:1.5em;margin-top:14px;color:var(--mist);font-size:15px}
+.finale footer{margin-top:auto;padding-top:60px;font-size:14px;color:var(--dim)}
+
+@media (max-width:900px){
+  .rail{display:none}
+  .stage,.chapter.flip .stage{grid-template-columns:1fr;padding-right:0}
+  .chapter.flip .copy{order:0}
+  .stage > .screen,.stage > .portrait{order:-1}
+  .screen,.chapter.flip .screen,.chapter.in .screen,.chapter.flip.in .screen{transform:none}
+  .chapter{padding-top:96px}
+  .tiles{grid-template-columns:1fr}
+  .top .who span{display:none}
+  .cue{display:none}
 }
-.tile { grid-column: span 6; text-decoration: none; color: var(--paper); display: grid; gap: 12px; align-content: start; }
-.tile.big { grid-column: span 7; }
-.tile.side { grid-column: span 5; }
-.tile-media {
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--night-up);
-  height: clamp(240px, 30vw, 390px);
-}
-.tile-media video, .tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-.tile:hover .tile-media video, .tile:hover .tile-media img { transform: scale(1.04); }
-.tile-caption { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
-.tile-caption strong { font-stretch: 125%; font-weight: 800; font-size: 1.35rem; line-height: 1.1; }
-.tile-caption span { color: var(--haze); font-size: 0.95rem; }
-.tile:hover strong { color: var(--tone); }
-
-.project { --pad: clamp(72px, 10vw, 140px); padding-block: var(--pad) 0; }
-.project h2 { font-size: var(--size-title); color: var(--tone); margin: 0 0 14px; }
-.project .intro { margin: 0 0 36px; max-width: 40em; font-size: var(--size-lead); line-height: 1.45; color: var(--paper); }
-.drift { --tone: var(--drift); }
-.widower { --tone: var(--steel); }
-.kgr { --tone: var(--furnace); }
-.bloop { --tone: var(--mint); }
-
-.frame { border-radius: 16px; overflow: hidden; background: var(--night-up); }
-.frame video, .frame img { width: 100%; height: auto; }
-.frame.cine video { aspect-ratio: 16 / 9; object-fit: cover; }
-.frame.wide video { aspect-ratio: 1280 / 510; object-fit: cover; }
-figure { margin: 0; }
-figcaption { margin-top: 10px; color: var(--haze); font-size: 0.92rem; }
-
-.body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr);
-  gap: 32px 56px;
-  margin-top: 44px;
-}
-.body h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 700; color: var(--tone); }
-.body p { margin: 0 0 14px; max-width: 34em; }
-.body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.body li { padding-left: 18px; position: relative; }
-.body li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 8px; height: 2px; background: var(--tone); }
-.facts { margin: 0; display: grid; gap: 14px; }
-.facts dt { color: var(--haze); font-size: 0.9rem; }
-.facts dd { margin: 0; }
-
-.pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-.stack-shots { display: grid; gap: 18px; }
-
-.lab {
-  margin-top: 44px;
-  border-radius: 16px;
-  background: var(--night-up);
-  overflow: hidden;
-}
-.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; padding: 20px 24px 14px; }
-.lab-head h3 { margin: 0; font-size: 1.15rem; font-stretch: 112%; font-weight: 750; }
-.lab-head p { margin: 0; color: var(--haze); font-size: 0.92rem; max-width: 44em; }
-.sat-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-.sat-layout canvas { display: block; width: 100%; aspect-ratio: 800 / 480; background: var(--stage); cursor: grab; touch-action: none; }
-.sat-layout canvas.is-dragging { cursor: grabbing; }
-.sat-side { padding: 18px 24px; display: grid; gap: 16px; align-content: start; min-width: 0; }
-.readout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: 0.95rem; }
-.readout dt { color: var(--haze); }
-.readout dd { margin: 0; font-variant-numeric: tabular-nums; }
-.state { font-weight: 700; }
-.state.hit { color: var(--drift); }
-.state.free { color: var(--mint); }
-.axes { display: grid; gap: 12px; }
-.axis-row { display: grid; gap: 5px; }
-.axis-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: var(--haze); font-variant-numeric: tabular-nums; }
-.axis-row.separating .axis-meta { color: var(--mint); }
-.axis-track { position: relative; height: 18px; border-radius: 4px; background: var(--stage); }
-.axis-bar { position: absolute; height: 6px; border-radius: 3px; }
-.axis-bar.a { top: 2px; background: var(--signal); }
-.axis-bar.b { bottom: 2px; background: var(--car); }
-.axis-overlap { position: absolute; top: 0; bottom: 0; background: rgba(255, 77, 109, 0.28); }
-.lab-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding: 14px 24px 20px; color: var(--haze); font-size: 0.92rem; }
-.lab-foot p { margin: 0; max-width: 46em; }
-.lab-foot .controls { display: flex; flex-wrap: wrap; gap: 10px; }
-.lab-foot .button { padding: 9px 16px; font-size: 0.9rem; }
-
-.also { padding-block: clamp(80px, 10vw, 140px) 0; }
-.also h2 { font-size: clamp(2rem, 5vw, 3.6rem); margin: 0 0 32px; }
-.also-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px 56px; align-items: start; }
-.also-list { display: grid; gap: 28px; }
-.also-list article { display: grid; gap: 4px; }
-.also-list h3 { margin: 0; font-size: 1.2rem; font-stretch: 112%; font-weight: 750; }
-.also-list p { margin: 0; color: var(--haze); max-width: 36em; }
-.also-list .tag { color: var(--paper); font-size: 0.9rem; }
-
-.about { padding-block: clamp(80px, 10vw, 140px); }
-.about-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 40px 64px; align-items: start; }
-.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
-.about h2 { font-size: clamp(2rem, 5vw, 3.6rem); margin: 0 0 20px; }
-.about .intro { font-size: var(--size-lead); line-height: 1.45; margin: 0 0 32px; max-width: 32em; }
-.about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin: 0 0 36px; }
-.about-facts dt { color: var(--haze); font-size: 0.9rem; }
-.about-facts dd { margin: 0; }
-.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.email { font-stretch: 112%; font-weight: 700; font-size: clamp(1.15rem, 2.4vw, 1.6rem); user-select: all; }
-.copied { color: var(--mint); font-size: 0.92rem; min-height: 1.4em; }
-
-footer { border-top: 1px solid var(--rule); }
-footer .wrap { padding-block: 28px 40px; display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; color: var(--haze); font-size: 0.92rem; }
-footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-
-@media (max-width: 960px) {
-  .tile, .tile.big, .tile.side { grid-column: span 12; }
-  .tile-media { height: auto; aspect-ratio: 16 / 10; }
-  .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .body .facts { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sat-layout, .pair, .also-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-grid .portrait { max-width: 320px; }
-}
-@media (max-width: 620px) {
-  .body, .body .facts, .about-facts { grid-template-columns: minmax(0, 1fr); }
-  .hero { min-height: 82vh; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .tile-media video, .tile-media img { transition: none; }
-  .tile:hover .tile-media video, .tile:hover .tile-media img { transform: none; }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .grain,.screen img.zoom{animation:none}
+  .copy > *{opacity:1;transform:none;transition:none}
+  .screen{transition:none}
 }
 </style>
-<header class="hero">
-<video aria-hidden="true" data-autoplay="" loop="" muted="" playsinline="" poster="media/hero-loop.jpg" src="media/hero-loop.mp4"></video>
-<div class="wrap">
-<div class="topbar">
-<span>codestar</span>
-<nav aria-label="Sections">
-<a data-fr="Projets" href="#work">Projects</a>
-<a data-fr="À propos" href="#about">About</a>
-<a href="https://github.com/glegat08">GitHub</a>
-<a href="https://www.linkedin.com/in/guillaumelegat">LinkedIn</a>
-<div aria-label="Language" class="lang" data-fr-aria-label="Langue" role="group">
-<button aria-pressed="true" data-lang="en" type="button">EN</button>
-<button aria-pressed="false" data-lang="fr" type="button">FR</button>
-</div>
-</nav>
-</div>
-<h1 class="display">Guillaume<br/>Le Gat</h1>
-<div class="hero-text">
-<p data-fr="Développeur C++, moteur et gameplay. En 3&lt;sup&gt;e&lt;/sup&gt; année à Gaming Campus Bordeaux, je cherche un stage de trois mois minimum.">C++ developer working on engines and gameplay. Third-year student at Gaming Campus Bordeaux, looking for an internship of at least three months.</p>
-<div class="hero-actions">
-<a class="button solid" data-fr="Voir les projets" href="#work">See the projects</a>
-<a class="button" data-fr="Me contacter" href="#about">Get in touch</a>
-</div>
-</div>
-</div>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="who" href="#top">Guillaume Le Gat<span data-l="fr">Développeur C++ moteur et gameplay</span><span data-l="en">C++ engine and gameplay programmer</span></a>
+  <a class="btn small" data-l="fr" href="cv/Guillaume-Le-Gat-CV-FR.pdf" download>CV</a>
+  <a class="btn small" data-l="en" href="cv/Guillaume-Le-Gat-Resume-EN.pdf" download>Résumé</a>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-set="fr" aria-pressed="true">FR</button>
+    <button type="button" data-set="en" aria-pressed="false">EN</button>
+  </div>
 </header>
-<main>
-<section aria-label="Projects" class="work" data-fr-aria-label="Projets" id="work">
-<div class="wrap">
-<div class="mosaic">
-<a class="tile big drift" href="#midnight-drift">
-<div class="tile-media"><video aria-hidden="true" data-autoplay="" loop="" muted="" playsinline="" poster="media/hero-loop.jpg" src="media/hero-loop.mp4"></video></div>
-<div class="tile-caption"><strong>Midnight Drift</strong><span data-fr="Unity, équipe de 10, chef de projet">Unity, team of 10, project lead</span></div>
-</a>
-<a class="tile side widower" href="#widower">
-<div class="tile-media"><video aria-hidden="true" data-autoplay="" loop="" muted="" playsinline="" poster="media/widower-combat.jpg" src="media/widower-combat.mp4"></video></div>
-<div class="tile-caption"><strong>The Widower's Blade</strong><span data-fr="Unreal, RPG 2.5D">Unreal, 2.5D RPG</span></div>
-</a>
-<a class="tile side kgr" href="#kgr">
-<div class="tile-media"><video aria-hidden="true" data-autoplay="" loop="" muted="" playsinline="" poster="media/bloop-anim.jpg" src="media/bloop-anim.mp4"></video></div>
-<div class="tile-caption"><strong>KGR Engine</strong><span data-fr="Moteur C++ et Vulkan">C++ and Vulkan engine</span></div>
-</a>
-<a class="tile big bloop" href="#bloop">
-<div class="tile-media"><img alt="" height="720" src="media/bloop-cover.jpg" width="1280"/></div>
-<div class="tile-caption"><strong>Bloop &amp; Fly</strong><span data-fr="Jeu sur le moteur KGR, Lead Tech">Game built on KGR, tech lead</span></div>
-</a>
-</div>
-</div>
-</section>
-<section class="project drift" id="midnight-drift">
-<div class="wrap">
-<h2 class="display">Midnight Drift</h2>
-<p class="intro" data-fr="Un jeu de drift arcade de nuit, en solo ou en multijoueur via Steam. Dix semaines, dix étudiants, et la direction du projet entre mes mains.">A night-time arcade drift game, solo or multiplayer over Steam. Ten weeks, ten students, and I led the project.</p>
-<div class="frame cine">
-<video controls="" playsinline="" poster="media/trailer.jpg" preload="metadata">
-<source src="media/trailer.mp4" type="video/mp4"/>
-</video>
-</div>
-<div class="body">
-<div>
-<h3 data-fr="Le projet">The project</h3>
-<p data-fr="J'ai porté la direction créative et technique : les artistes et les développeurs exécutaient la vision que je définissais.">I set the creative and technical direction; the artists and developers built the vision I defined.</p>
-<p data-fr="J'ai mené l'équipe en sprints de deux semaines sous Jira, avec priorisation du backlog, revues de sprint et arbitrage du périmètre pour livrer une version jouable dans les temps.">I ran the team in two-week sprints on Jira: backlog prioritisation, sprint reviews and scope trade-offs to ship a playable build on time.</p>
-</div>
-<div>
-<h3 data-fr="Ce que j'ai codé">What I coded</h3>
-<ul>
-<li data-fr="Le calcul du score de drift en C# pur, partagé entre solo et multi, exécuté uniquement sur l'hôte.">The drift scoring in plain C#, shared by solo and multiplayer and run on the host only.</li>
-<li data-fr="Les corrections réseau : deltaTime côté client, multiplicateur cassé, inputs accumulés en retard.">Network fixes: client-side deltaTime, a broken multiplier, stale input accumulation.</li>
-<li data-fr="Le HUD du score, les frôlements et l'effet de perte au choc.">The score HUD, near-miss bonuses and the crash penalty effect.</li>
-<li data-fr="Le garage : personnalisation et réglages sauvegardés.">The garage: car customisation and tuning, with saving.</li>
-<li data-fr="La radio en jeu et le mixage des échappements.">The in-game radio and exhaust sound mixing.</li>
-</ul>
-</div>
-<dl class="facts">
-<div><dt data-fr="Rôle">Role</dt><dd data-fr="Chef de projet, Lead Tech, gameplay">Project lead, tech lead, gameplay</dd></div>
-<div><dt data-fr="Période">Dates</dt><dd data-fr="Mai à juillet 2026">May to July 2026</dd></div>
-<div><dt data-fr="Outils">Tools</dt><dd>Unity, C#, Mirror, Steamworks.NET, URP</dd></div>
-<div><dt data-fr="Jouer">Play</dt><dd><a data-fr="Télécharger sur itch.io" href="https://im-codestar.itch.io/midnight-drift">Download on itch.io</a></dd></div>
-</dl>
-</div>
-</div>
-</section>
-<section class="project widower" id="widower">
-<div class="wrap">
-<h2 class="display">The Widower's Blade</h2>
-<p class="intro" data-fr="Un RPG dark fantasy dans la France du XIII&lt;sup&gt;e&lt;/sup&gt; siècle. Un héros en 2D dans un monde en 3D, des combats au tour par tour qui se jouent au rythme.">A dark fantasy RPG set in 13th-century France. A 2D hero in a 3D world, with turn-based fights played to a rhythm.</p>
-<figure>
-<div class="frame wide"><video aria-label="Turn-based fight against a skeleton in a cave" data-autoplay="" data-fr-aria-label="Combat au tour par tour contre un squelette dans une caverne" loop="" muted="" playsinline="" poster="media/widower-combat.jpg" src="media/widower-combat.mp4"></video></div>
-<figcaption data-fr="Combat au tour par tour, avec attaques en timing.">Turn-based combat with timed attacks.</figcaption>
-</figure>
-<div class="body">
-<div>
-<h3 data-fr="Le projet">The project</h3>
-<p data-fr="Une quête de vengeance qui croise les monstres du folklore européen, dans l'esprit d'Octopath Traveler et de Sea of Stars. Les attaques se renforcent avec des coups en timing et des séquences de touches.">A revenge quest through the monsters of European folklore, in the spirit of Octopath Traveler and Sea of Stars. Attacks get stronger with timed hits and button sequences.</p>
-<p data-fr="Équipe de quatorze : trois artistes, trois développeurs et huit étudiants en business.">A team of fourteen: three artists, three developers and eight business students.</p>
-</div>
-<figure>
-<div class="frame"><video aria-label="The hero moving across the world map" data-autoplay="" data-fr-aria-label="Déplacement du personnage sur la carte du monde" loop="" muted="" playsinline="" poster="media/widower-map.jpg" src="media/widower-map.mp4"></video></div>
-<figcaption data-fr="Mon travail : le héros suit une spline sur la carte du monde.">My work: the hero follows a spline across the world map.</figcaption>
-</figure>
-<div>
-<h3 data-fr="Ce que j'ai fait">What I did</h3>
-<ul>
-<li data-fr="Le déplacement du héros sur la carte du monde, le long d'une spline.">Hero movement on the world map, along a spline.</li>
-<li data-fr="L'intégration du sprite du héros et de la carte.">Integrating the hero sprite and the map.</li>
-<li data-fr="L'intégration de la musique.">Integrating the music.</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<section class="project kgr" id="kgr">
-<div class="wrap">
-<h2 class="display">KGR Engine</h2>
-<p class="intro" data-fr="Un moteur de jeu en C++ et Vulkan, écrit en équipe, avec son éditeur. J'en ai conçu l'architecture et j'y ai ajouté les gizmos et le pipeline d'animation.">A C++ and Vulkan game engine with its own editor, built as a team. I designed its architecture and added the editor gizmos and the animation pipeline.</p>
-<div class="body">
-<div>
-<h3 data-fr="Ce que j'ai fait">What I did</h3>
-<ul>
-<li data-fr="L'architecture : découpage entre moteur, éditeur, bibliothèque de jeu et projets d'exemple.">The architecture: the split between engine, editor, game library and sample projects.</li>
-<li data-fr="Les gizmos de l'éditeur pour déplacer, tourner et redimensionner les objets.">Editor gizmos to move, rotate and scale objects.</li>
-<li data-fr="Le chargement des modèles GLB et glTF et leurs animations.">GLB and glTF model loading and animation.</li>
-<li data-fr="L'animation FBX, utilisée dans Bloop &amp;amp; Fly.">FBX animation, used in Bloop &amp; Fly.</li>
-</ul>
-</div>
-<div>
-<h3 data-fr="Le moteur">The engine</h3>
-<p data-fr="ECS avec registre par composant, bus d'événements et RTTI maison. Matériaux PBR et shaders Slang. Collisions AABB, OBB et SAT, raycast Möller–Trumbore sur le terrain. Éditeur ImGui avec docking, rendu offscreen, undo/redo et scènes en JSON.">ECS with per-component storage, an event bus and custom RTTI. PBR materials and Slang shaders. AABB, OBB and SAT collision, Möller–Trumbore raycasts on terrain. ImGui editor with docking, offscreen rendering, undo/redo and JSON scenes.</p>
-</div>
-<dl class="facts">
-<div><dt data-fr="Outils">Tools</dt><dd>C++20, Vulkan, Slang, GLFW, ImGui, glm, CMake, vcpkg</dd></div>
-<div><dt>Code</dt><dd><a data-fr="Dépôt GitHub" href="https://github.com/Kroktur/Vulkan_Project">GitHub repository</a></dd></div>
-</dl>
-</div>
-<div class="lab">
-<div class="lab-head">
-<h3 data-fr="La collision du moteur, à manipuler">Play with the engine's collision</h3>
-<p data-fr="Écrite par un coéquipier, reprise ici en 2D.">Written by a teammate, recreated here in 2D.</p>
-</div>
-<div class="sat-layout">
-<canvas aria-label="Two oriented boxes to move and rotate" data-fr-aria-label="Deux boîtes orientées à déplacer et tourner" id="sat-canvas"></canvas>
-<div class="sat-side">
-<dl class="readout">
-<dt data-fr="État">State</dt><dd><span class="state" data-sat="state">-</span></dd>
-<dt data-fr="Pénétration">Penetration</dt><dd data-sat="depth">-</dd>
-<dt data-fr="Normale">Normal</dt><dd data-sat="normal">-</dd>
-</dl>
-<div class="axes" id="sat-axes"></div>
-</div>
-</div>
-<div class="lab-foot">
-<p data-fr="Glisse une boîte pour la déplacer, tire sa poignée ronde pour la tourner. Chaque ligne projette A (bleu) et B (orange) sur un des axes testés par le théorème des axes séparateurs.">Drag a box to move it, pull its round handle to rotate it. Each row projects A (blue) and B (orange) onto one of the axes tested by the separating axis theorem.</p>
-<div class="controls">
-<button class="button" data-fr="Séparer les boîtes" id="sat-resolve" type="button">Separate the boxes</button>
-<button class="button" data-fr="Réinitialiser" id="sat-reset" type="button">Reset</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section class="project bloop" id="bloop">
-<div class="wrap">
-<h2 class="display">Bloop &amp; Fly</h2>
-<p class="intro" data-fr="Un explorateur s'écrase sur une planète. Pour réparer son vaisseau, il élève et chasse des monstres mignons. Le jeu tourne sur le moteur KGR, et j'en étais le Lead Tech.">An explorer crash-lands on a planet and farms cute monsters to repair the ship. The game runs on the KGR engine, and I was its tech lead.</p>
-<div class="pair">
-<figure>
-<div class="frame"><video aria-label="Animated GLB fox in a KGR engine scene" data-autoplay="" data-fr-aria-label="Renard animé au format GLB dans une scène du moteur KGR" loop="" muted="" playsinline="" poster="media/bloop-anim.jpg" src="media/bloop-anim.mp4"></video></div>
-<figcaption data-fr="Dans le moteur : modèle GLB animé dans la scène.">In the engine: an animated GLB model in the scene.</figcaption>
-</figure>
-<div class="stack-shots">
-<figure>
-<div class="frame"><img alt="Render of the game's monsters in a meadow" data-fr-alt="Rendu des monstres du jeu dans une prairie" height="450" src="media/bloop-render-mobs.jpg" width="800"/></div>
-<figcaption data-fr="Rendu Unreal des monstres, par l'équipe art.">Unreal render of the monsters, by the art team.</figcaption>
-</figure>
-<figure>
-<div class="frame"><img alt="Render of the farm with plots, a bridge and the ship" data-fr-alt="Rendu de la ferme avec parcelles, pont et vaisseau" height="450" src="media/bloop-render-farm.jpg" width="800"/></div>
-<figcaption data-fr="Rendu Unreal de la ferme, par l'équipe art.">Unreal render of the farm, by the art team.</figcaption>
-</figure>
-</div>
-</div>
-<div class="body">
-<div>
-<h3 data-fr="Le projet">The project</h3>
-<p data-fr="La boucle de jeu : tuer des monstres, récolter leurs matériaux, monter de niveau pour débloquer de nouvelles zones. Équipe de cinq, avec trois développeurs et deux artistes.">The game loop: kill monsters, collect their materials, level up to unlock new areas. A team of five: three developers and two artists.</p>
-</div>
-<div>
-<h3 data-fr="Ce que j'ai fait">What I did</h3>
-<ul>
-<li data-fr="Le moteur du jeu, construit sur KGR, et la direction technique.">The game's engine, built on KGR, and the technical direction.</li>
-<li data-fr="Le chargement des modèles GLB, leurs animations et l'import FBX.">GLB model loading, animation and FBX import.</li>
-<li data-fr="Le raycasting pour les collisions avec le sol, les ennemis et le décor.">Raycasting for collisions with the ground, enemies and scenery.</li>
-</ul>
-</div>
-<dl class="facts">
-<div><dt data-fr="Rôle">Role</dt><dd data-fr="Lead Tech, moteur">Tech lead, engine</dd></div>
-<div><dt data-fr="Outils">Tools</dt><dd>C++, Vulkan, GLB, FBX</dd></div>
-<div><dt>Code</dt><dd><a data-fr="Dépôt GitHub" href="https://github.com/glegat08/Jeu_Libre_3D">GitHub repository</a></dd></div>
-</dl>
-</div>
-</div>
-</section>
-<section aria-labelledby="also-title" class="also">
-<div class="wrap">
-<h2 class="display" data-fr="Et aussi" id="also-title">More work</h2>
-<div class="also-grid">
-<figure>
-<div class="frame"><video aria-label="Two fighters in a ring with a timer and health bars" data-autoplay="" data-fr-aria-label="Deux combattants dans un ring avec chronomètre et barres de vie" loop="" muted="" playsinline="" poster="media/versus.jpg" src="media/versus.mp4"></video></div>
-<figcaption data-fr="Versus Smasher, jeu de combat 1v1 sous Unity.">Versus Smasher, a 1v1 fighting game in Unity.</figcaption>
-</figure>
-<div class="also-list">
-<article>
-<h3>Versus Smasher</h3>
-<p data-fr="Jeu de combat 1v1 dans un ring : rounds chronométrés, barres de vie, attaques spéciales, avec un document de game design complet.">A 1v1 fighting game in a ring: timed rounds, health bars and special attacks, with a full game design document.</p>
-</article>
-<article>
-<h3 data-fr="Application réseau client/serveur">Client/server network app</h3>
-<p data-fr="Architecture multithread en C++, communication TCP et UDP, synchronisation des données entre clients et un mini-jeu pour tester le tout.">Multithreaded C++ architecture, TCP and UDP communication, data sync between clients and a mini-game to test it all.</p>
-</article>
-<article>
-<h3 data-fr="Simulateur de navigation">Navigation simulator</h3>
-<p data-fr="En cours. Un agent qui apprend à naviguer : A* et Dijkstra d'abord, puis apprentissage par renforcement, comparés sur les mêmes cartes.">In progress. An agent that learns to navigate: A* and Dijkstra first, then reinforcement learning, compared on the same maps.</p>
-</article>
-<article>
-<h3 data-fr="Robot mobile sous ROS 2">Mobile robot on ROS 2</h3>
-<p data-fr="En cours, sous Ubuntu 22.04, orienté navigation autonome.">In progress, on Ubuntu 22.04, focused on autonomous navigation.</p>
-</article>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="about-title" class="about" id="about">
-<div class="wrap about-grid">
-<img alt="Portrait of Guillaume Le Gat" class="portrait" data-fr-alt="Portrait de Guillaume Le Gat" height="1000" src="media/portrait.jpg" width="800"/>
-<div>
-<h2 class="display" data-fr="À propos" id="about-title">About</h2>
-<p class="intro" data-fr="Je travaille surtout bas niveau : architecture logicielle, rendu Vulkan, réseau. J'aime comprendre ce que les moteurs du commerce cachent, et je me tourne de plus en plus vers l'IA et la robotique.">I mostly work low-level: software architecture, Vulkan rendering, networking. I like understanding what commercial engines hide, and I'm moving more and more towards AI and robotics.</p>
-<dl class="about-facts">
-<div><dt data-fr="Formation">Education</dt><dd data-fr="Bachelor informatique 2024–2027, Gaming Campus Bordeaux">Bachelor's in computer science, 2024–2027, Gaming Campus Bordeaux</dd></div>
-<div><dt data-fr="Je cherche">Looking for</dt><dd data-fr="Un stage de développeur C++, trois mois minimum">A C++ developer internship, three months minimum</dd></div>
-<div><dt data-fr="Langues">Languages</dt><dd data-fr="Français (langue maternelle), anglais C1, japonais A1">French (native), English C1, Japanese A1</dd></div>
-<div><dt data-fr="Mobilité">Mobility</dt><dd data-fr="Permis B et véhicule personnel">Driving licence and own car</dd></div>
-</dl>
-<div class="contact">
-<span class="email" id="email">glegatpro@gmail.com</span>
-<button class="button solid" data-fr="Copier l'adresse" id="copy-email" type="button">Copy address</button>
-<span class="copied" id="copy-status" role="status"></span>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer>
-<div class="wrap">
-<span>Guillaume Le Gat, codestar</span>
-<nav aria-label="Links" data-fr-aria-label="Liens">
-<a href="https://github.com/glegat08">GitHub</a>
-<a href="https://www.linkedin.com/in/guillaumelegat">LinkedIn</a>
-<a href="https://im-codestar.itch.io">itch.io</a>
+
+<nav class="rail" aria-label="Sections">
+  <a href="#top" style="--rail:#ffffff"><span>Intro</span></a>
+  <a href="#kgr" style="--rail:#ff8a3d"><span>KGR Engine</span></a>
+  <a href="#cpu3d" style="--rail:#c13cff"><span data-l="fr">Moteur 3D CPU</span><span data-l="en">CPU 3D Engine</span></a>
+  <a href="#drift" style="--rail:#ff2e63"><span>Midnight Drift</span></a>
+  <a href="#bloop" style="--rail:#3ee6b0"><span>Bloop &amp; Fly</span></a>
+  <a href="#widower" style="--rail:#e2b45c"><span>The Widower's Blade</span></a>
+  <a href="#versus" style="--rail:#4cc9ff"><span>Versus Smasher</span></a>
+  <a href="#autres" style="--rail:#b28dff"><span data-l="fr">Autres travaux</span><span data-l="en">Other work</span></a>
+  <a href="#apropos" style="--rail:#b28dff"><span data-l="fr">À propos</span><span data-l="en">About</span></a>
+  <a href="#contact" style="--rail:#ffffff"><span>Contact</span></a>
 </nav>
-</div>
-</footer>
+
+<main>
+  <section class="hero" id="top">
+    <img class="still" src="media/drift-loop.jpg" alt="">
+    <video src="media/drift-loop.mp4" poster="media/drift-loop.jpg" muted loop playsinline autoplay data-hero aria-hidden="true"></video>
+    <div class="inner">
+      <h1><span class="line"><span>Guillaume</span></span><span class="line"><span>Le Gat</span></span></h1>
+      <p class="tag"><span data-l="fr">Je programme des <strong>moteurs de jeu</strong> et du <strong>gameplay</strong> en C++. Je cherche un stage de trois mois minimum à partir de mai 2027.</span><span data-l="en">I write <strong>game engines</strong> and <strong>gameplay</strong> code in C++. I'm looking for an internship of at least three months starting May 2027.</span></p>
+      <div class="actions">
+        <a class="btn go" href="#kgr"><span data-l="fr">Voir les projets</span><span data-l="en">See the projects</span></a>
+        <a class="btn" data-l="fr" href="cv/Guillaume-Le-Gat-CV-FR.pdf" download>Télécharger mon CV</a>
+        <a class="btn" data-l="en" href="cv/Guillaume-Le-Gat-Resume-EN.pdf" download>Download my résumé</a>
+      </div>
+      <p class="note"><span data-l="fr">Bachelor informatique au Gaming Campus de Bordeaux, 3e année</span><span data-l="en">Third-year computer science bachelor at Gaming Campus Bordeaux</span></p>
+    </div>
+    <span class="cue" aria-hidden="true"><span data-l="fr">défiler</span><span data-l="en">scroll</span></span>
+  </section>
+
+  <section class="chapter" id="kgr" style="--accent:#ff8a3d">
+    <canvas class="ambient" width="48" height="27" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="copy">
+        <p class="genre"><span data-l="fr">Moteur de jeu C++ et Vulkan, en équipe</span><span data-l="en">C++ and Vulkan game engine, team project</span></p>
+        <h2>KGR Engine</h2>
+        <p class="sum"><span data-l="fr">Un moteur 3D avec son propre éditeur : rendu Vulkan, shaders Slang, ECS, éditeur ImGui.</span><span data-l="en">A 3D engine with its own editor: Vulkan rendering, Slang shaders, ECS, ImGui editor.</span></p>
+        <dl class="facts">
+          <dt><span data-l="fr">Mon rôle</span><span data-l="en">My part</span></dt>
+          <dd><span data-l="fr">Architecture des modules, gizmos de l'éditeur, pipeline d'animation GLB, glTF et FBX</span><span data-l="en">Module architecture, editor gizmos, GLB, glTF and FBX animation pipeline</span></dd>
+          <dt>Stack</dt><dd>C++, Vulkan, Slang, ImGui, glm, fastgltf, CMake</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn go" href="https://github.com/Kroktur/Vulkan_Project"><span data-l="fr">Voir le code</span><span data-l="en">See the code</span></a>
+        </div>
+      </div>
+      <div class="screen"><video src="media/kgr-fox.mp4" poster="media/kgr-fox.jpg" muted loop playsinline preload="metadata" aria-label="Renard animé chargé dans le moteur KGR"></video></div>
+    </div>
+  </section>
+
+  <section class="chapter flip" id="cpu3d" style="--accent:#c13cff">
+    <canvas class="ambient" width="48" height="27" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="copy">
+        <p class="genre"><span data-l="fr">Moteur de rendu 3D sur processeur, en binôme</span><span data-l="en">3D renderer running on the CPU, pair project</span></p>
+        <h2><span data-l="fr">Moteur 3D CPU</span><span data-l="en">CPU 3D Engine</span></h2>
+        <p class="sum"><span data-l="fr">Aucune carte graphique pour dessiner : chaque pixel est calculé en C++ par le processeur, réparti sur tous ses cœurs. La démo enchaîne ses scènes sur trois minutes de musique.</span><span data-l="en">No graphics card draws anything: every pixel is computed in C++ by the processor, spread across all its cores. The demo runs its scenes over three minutes of music.</span></p>
+        <dl class="facts">
+          <dt><span data-l="fr">Mon rôle</span><span data-l="en">My part</span></dt>
+          <dd><span data-l="fr">Framebuffer, rasterisation et interpolation, culling et clipping, éclairage Lambert, chargement OBJ et rendu multithread par tuiles (×3 de performances)</span><span data-l="en">Framebuffer, rasterisation and interpolation, culling and clipping, Lambert lighting, OBJ loading and tile-based multithreaded rendering (3× faster)</span></dd>
+          <dt>Stack</dt><dd>C++, SDL3, glm, tinyobjloader</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn go" href="downloads/cpu3D-demo.zip" download><span data-l="fr">Télécharger la démo (Windows, 65 Mo)</span><span data-l="en">Download the demo (Windows, 65 MB)</span></a>
+          <a class="btn" href="https://github.com/glegat08/Cpu_3D"><span data-l="fr">Voir le code</span><span data-l="en">See the code</span></a>
+        </div>
+      </div>
+      <div class="screen"><video src="media/cpu3d-loop.mp4" poster="media/cpu3d-loop.jpg" muted loop playsinline preload="metadata" aria-label="Extraits de la démo : tunnel, terrain érodé, feux d'artifice de particules et trou noir, tous rendus par le processeur"></video></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="drift" style="--accent:#ff2e63">
+    <canvas class="ambient" width="48" height="27" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="copy">
+        <p class="genre"><span data-l="fr">Drift arcade multijoueur sous Unity, dix étudiants</span><span data-l="en">Multiplayer arcade drifting in Unity, ten students</span></p>
+        <h2>Midnight Drift</h2>
+        <p class="sum"><span data-l="fr">Du drift de nuit, en solo ou en ligne via Steam, livré en dix semaines.</span><span data-l="en">Night-time drifting, solo or online over Steam, shipped in ten weeks.</span></p>
+        <dl class="facts">
+          <dt><span data-l="fr">Mon rôle</span><span data-l="en">My part</span></dt>
+          <dd><span data-l="fr">Chef de projet et lead tech : direction du jeu, sprints sous Jira, score de drift en réseau, son</span><span data-l="en">Project lead and tech lead: game direction, Jira sprints, networked drift scoring, audio</span></dd>
+          <dt>Stack</dt><dd>Unity, C#, Mirror, Steamworks.NET</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn go" href="https://im-codestar.itch.io/midnight-drift"><span data-l="fr">Jouer sur itch.io</span><span data-l="en">Play on itch.io</span></a>
+          <a class="btn" href="https://github.com/DrifterzStudio/Midnight_Drift"><span data-l="fr">Voir le code</span><span data-l="en">See the code</span></a>
+        </div>
+      </div>
+      <div class="screen"><video src="media/drift-loop.mp4" poster="media/drift-loop.jpg" muted loop playsinline preload="metadata" aria-label="Voiture qui drifte de nuit dans Midnight Drift"></video></div>
+    </div>
+  </section>
+
+  <section class="chapter flip" id="bloop" style="--accent:#3ee6b0">
+    <canvas class="ambient" width="48" height="27" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="copy">
+        <p class="genre"><span data-l="fr">Jeu 3D sur le moteur KGR, cinq étudiants</span><span data-l="en">3D game on the KGR engine, five students</span></p>
+        <h2>Bloop &amp; Fly</h2>
+        <p class="sum"><span data-l="fr">Un explorateur s'écrase sur une planète et élève des monstres pour réparer son vaisseau.</span><span data-l="en">An explorer crash-lands on a planet and raises monsters to repair the ship.</span></p>
+        <dl class="facts">
+          <dt><span data-l="fr">Mon rôle</span><span data-l="en">My part</span></dt>
+          <dd><span data-l="fr">Lead tech : moteur du jeu, collisions par raycasting, modèles animés GLB et FBX</span><span data-l="en">Tech lead: game engine, raycast collisions, animated GLB and FBX models</span></dd>
+          <dt>Stack</dt><dd>C++, KGR, Vulkan</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn go" href="https://github.com/glegat08/Jeu_Libre_3D"><span data-l="fr">Voir le code</span><span data-l="en">See the code</span></a>
+        </div>
+      </div>
+      <div class="screen"><img class="zoom" src="media/bloop-cover.jpg" alt="Écran titre de Bloop &amp; Fly" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="widower" style="--accent:#e2b45c">
+    <canvas class="ambient" width="48" height="27" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="copy">
+        <p class="genre"><span data-l="fr">RPG dark fantasy 2.5D sous Unreal, quatorze étudiants</span><span data-l="en">2.5D dark fantasy RPG in Unreal, fourteen students</span></p>
+        <h2>The Widower's Blade</h2>
+        <p class="sum"><span data-l="fr">La France du XIII<sup>e</sup> siècle, un héros en 2D dans un monde en 3D et des combats au tour par tour, dans l'esprit d'Octopath Traveler.</span><span data-l="en">13th-century France, a 2D hero in a 3D world and turn-based fights, in the spirit of Octopath Traveler.</span></p>
+        <dl class="facts">
+          <dt><span data-l="fr">Mon rôle</span><span data-l="en">My part</span></dt>
+          <dd><span data-l="fr">Déplacement du héros sur la carte du monde le long d'une spline, intégration du sprite, de la carte et de la musique</span><span data-l="en">Hero movement on the world map along a spline, integrating the sprite, the map and the music</span></dd>
+          <dt>Stack</dt><dd>Unreal Engine, Blueprint</dd>
+        </dl>
+      </div>
+      <div class="screen"><video src="media/widower-loop.mp4" poster="media/widower-map.jpg" muted loop playsinline preload="metadata" aria-label="Le héros suit une spline sur la carte du monde"></video></div>
+    </div>
+  </section>
+
+  <section class="chapter flip" id="versus" style="--accent:#4cc9ff">
+    <canvas class="ambient" width="48" height="27" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="copy">
+        <p class="genre"><span data-l="fr">Jeu de combat 1 contre 1 sous Unity</span><span data-l="en">One-versus-one fighting game in Unity</span></p>
+        <h2>Versus Smasher</h2>
+        <p class="sum"><span data-l="fr">Un ring, une IA en face, trois rounds et une attaque spéciale qui récompense la précision.</span><span data-l="en">One ring, an AI opponent, three rounds and a special attack that rewards precision.</span></p>
+        <dl class="facts">
+          <dt><span data-l="fr">Mon rôle</span><span data-l="en">My part</span></dt>
+          <dd><span data-l="fr">Le game design document, écrit mécanique par mécanique</span><span data-l="en">The game design document, written mechanic by mechanic</span></dd>
+          <dt><span data-l="fr">Un choix</span><span data-l="en">One decision</span></dt>
+          <dd><span data-l="fr">Une fenêtre de 50 ms signalée par un indicateur visuel, pour 20 points de dégâts</span><span data-l="en">A 50 ms window flagged by a visual cue, for 20 damage</span></dd>
+          <dt>Stack</dt><dd>Unity, C#</dd>
+        </dl>
+      </div>
+      <div class="screen"><video src="media/versus.mp4" poster="media/versus.jpg" muted loop playsinline preload="metadata" aria-label="Combat dans le ring de Versus Smasher"></video></div>
+    </div>
+  </section>
+
+  <section class="more" id="autres">
+    <h2><span data-l="fr">Autres travaux</span><span data-l="en">Other work</span></h2>
+    <div class="tiles">
+      <div class="tile" style="--glow:#ff8a3d">
+        <h3><span data-l="fr">Application réseau client/serveur</span><span data-l="en">Client/server network app</span></h3>
+        <p><span data-l="fr">C++ multithread, TCP et UDP, synchronisation entre clients et un mini-jeu de test.</span><span data-l="en">Multithreaded C++, TCP and UDP, client synchronisation and a test mini-game.</span></p>
+        <a class="btn small" href="https://github.com/glegat08/Test_Reseau"><span data-l="fr">Voir le code</span><span data-l="en">See the code</span></a>
+      </div>
+      <div class="tile" style="--glow:#4cc9ff">
+        <span class="state"><span data-l="fr">En cours</span><span data-l="en">In progress</span></span>
+        <h3><span data-l="fr">Simulateur de navigation</span><span data-l="en">Navigation simulator</span></h3>
+        <p><span data-l="fr">A* et Dijkstra, puis apprentissage par renforcement, comparés sur les mêmes cartes. En C++.</span><span data-l="en">A* and Dijkstra, then reinforcement learning, compared on the same maps. In C++.</span></p>
+      </div>
+      <div class="tile" style="--glow:#3ee6b0">
+        <span class="state"><span data-l="fr">En cours</span><span data-l="en">In progress</span></span>
+        <h3><span data-l="fr">Robot mobile sous ROS 2</span><span data-l="en">Mobile robot on ROS 2</span></h3>
+        <p><span data-l="fr">Navigation autonome, sous Ubuntu 22.04.</span><span data-l="en">Autonomous navigation, on Ubuntu 22.04.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="apropos" style="--accent:#b28dff">
+    <canvas class="ambient" width="48" height="27" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="copy">
+        <p class="genre">Guillaume Le Gat, <span data-l="fr">alias codestar</span><span data-l="en">aka codestar</span></p>
+        <h2><span data-l="fr">À propos</span><span data-l="en">About</span></h2>
+        <p class="sum"><span data-l="fr">Je travaille surtout bas niveau : architecture logicielle, rendu Vulkan, réseau. Je me tourne de plus en plus vers l'IA et la robotique.</span><span data-l="en">I mostly work low-level: software architecture, Vulkan rendering, networking. I'm moving more and more towards AI and robotics.</span></p>
+        <dl class="facts">
+          <dt><span data-l="fr">Formation</span><span data-l="en">Education</span></dt>
+          <dd><span data-l="fr">Bachelor informatique 2024–2027, Gaming Campus Bordeaux</span><span data-l="en">Computer science bachelor 2024–2027, Gaming Campus Bordeaux</span></dd>
+          <dt><span data-l="fr">Je cherche</span><span data-l="en">Looking for</span></dt>
+          <dd><span data-l="fr">Un stage de développeur C++, trois mois minimum, à partir de mai 2027</span><span data-l="en">A C++ developer internship, three months minimum, from May 2027</span></dd>
+          <dt><span data-l="fr">Langues</span><span data-l="en">Languages</span></dt>
+          <dd><span data-l="fr">Français natif, anglais C1, japonais A1</span><span data-l="en">French (native), English C1, Japanese A1</span></dd>
+          <dt><span data-l="fr">Mobilité</span><span data-l="en">Mobility</span></dt>
+          <dd><span data-l="fr">Permis B et véhicule</span><span data-l="en">Driving licence and own car</span></dd>
+        </dl>
+      </div>
+      <div class="portrait"><img src="media/portrait.jpg" width="640" height="800" alt="Portrait de Guillaume Le Gat" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="finale" id="contact">
+    <p class="genre"><span data-l="fr">Un stage, une question, un projet ? Écrivez-moi.</span><span data-l="en">An internship, a question, a project? Write to me.</span></p>
+    <a class="mail" href="mailto:glegatpro@gmail.com">glegatpro@gmail.com</a>
+    <div class="actions">
+      <button class="btn go" type="button" data-copy style="--accent:#ff2e63"><span data-l="fr">Copier l'adresse</span><span data-l="en">Copy the address</span></button>
+      <a class="btn" href="cv/Guillaume-Le-Gat-CV-FR.pdf" download>CV en français</a>
+      <a class="btn" href="cv/Guillaume-Le-Gat-Resume-EN.pdf" download>Résumé in English</a>
+      <a class="btn" href="https://github.com/glegat08">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/guillaumelegat">LinkedIn</a>
+      <a class="btn" href="https://im-codestar.itch.io">itch.io</a>
+    </div>
+    <p class="status" role="status" data-status></p>
+    <footer>© 2026 Guillaume Le Gat</footer>
+  </section>
+</main>
+
 <script>
+{
+const TEXT = {
+  fr: { copied: "Adresse copiée dans le presse-papiers.", failed: "Copie impossible : l'adresse est glegatpro@gmail.com", title: "Guillaume Le Gat, développeur C++ moteur et gameplay" },
+  en: { copied: "Address copied to the clipboard.", failed: "Couldn't copy: the address is glegatpro@gmail.com", title: "Guillaume Le Gat, C++ engine and gameplay programmer" }
+};
 
-class Vec2 {
-  constructor(x = 0, y = 0) {
-    this.x = x;
-    this.y = y;
+class Store {
+  static read(key) {
+    try { return localStorage.getItem(key); } catch (error) { return null; }
   }
 
-  add(v) { return new Vec2(this.x + v.x, this.y + v.y); }
-  sub(v) { return new Vec2(this.x - v.x, this.y - v.y); }
-  scale(s) { return new Vec2(this.x * s, this.y * s); }
-  dot(v) { return this.x * v.x + this.y * v.y; }
-  length() { return Math.hypot(this.x, this.y); }
-
-  normalized() {
-    const length = this.length();
-    return length > 0 ? this.scale(1 / length) : new Vec2();
-  }
-
-  perpendicular() { return new Vec2(-this.y, this.x); }
-
-  static fromAngle(angle) { return new Vec2(Math.cos(angle), Math.sin(angle)); }
-}
-
-class Obb2D {
-  constructor(center, halfSize, angle = 0) {
-    this.center = center;
-    this.halfSize = halfSize;
-    this.angle = angle;
-  }
-
-  axis(index) {
-    return index === 0 ? Vec2.fromAngle(this.angle) : Vec2.fromAngle(this.angle).perpendicular();
-  }
-
-  corners() {
-    const ax = this.axis(0).scale(this.halfSize.x);
-    const ay = this.axis(1).scale(this.halfSize.y);
-    const c = this.center;
-    return [c.add(ax).add(ay), c.sub(ax).add(ay), c.sub(ax).sub(ay), c.add(ax).sub(ay)];
-  }
-
-  toLocal(point) {
-    const d = point.sub(this.center);
-    return new Vec2(d.dot(this.axis(0)), d.dot(this.axis(1)));
-  }
-
-  contains(point) {
-    const local = this.toLocal(point);
-    return Math.abs(local.x) <= this.halfSize.x && Math.abs(local.y) <= this.halfSize.y;
-  }
-
-  distanceTo(point) {
-    const local = this.toLocal(point);
-    const dx = Math.max(Math.abs(local.x) - this.halfSize.x, 0);
-    const dy = Math.max(Math.abs(local.y) - this.halfSize.y, 0);
-    return Math.hypot(dx, dy);
+  static write(key, value) {
+    try { localStorage.setItem(key, value); } catch (error) {}
   }
 }
 
-class SatSolver {
-  static projectionRadius(box, axis) {
-    return Math.abs(box.axis(0).dot(axis)) * box.halfSize.x + Math.abs(box.axis(1).dot(axis)) * box.halfSize.y;
+class Language {
+  constructor(buttons) {
+    this.buttons = buttons;
+    const saved = Store.read("codestar-lang");
+    buttons.forEach(button => button.addEventListener("click", () => this.set(button.dataset.set)));
+    this.set(saved || ((navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en"));
   }
 
-  static testAxis(a, b, axis, delta) {
-    const n = axis.normalized();
-    const radiusA = SatSolver.projectionRadius(a, n);
-    const radiusB = SatSolver.projectionRadius(b, n);
-    const centerA = a.center.dot(n);
-    const centerB = b.center.dot(n);
-    return {
-      axis: n,
-      penetration: radiusA + radiusB - Math.abs(delta.dot(n)),
-      minA: centerA - radiusA,
-      maxA: centerA + radiusA,
-      minB: centerB - radiusB,
-      maxB: centerB + radiusB
-    };
+  set(lang) {
+    this.current = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+    document.title = TEXT[lang].title;
+    this.buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === lang)));
+    Store.write("codestar-lang", lang);
   }
 
-  static collide(a, b) {
-    const delta = b.center.sub(a.center);
-    const axes = [a.axis(0), a.axis(1), b.axis(0), b.axis(1)].map(axis => SatSolver.testAxis(a, b, axis, delta));
-    const separatingAxis = axes.findIndex(test => test.penetration <= 0);
+  text(key) {
+    return TEXT[this.current][key];
+  }
+}
 
-    if (separatingAxis !== -1) {
-      return { colliding: false, penetration: 0, normal: new Vec2(), axes, separatingAxis };
+class Grain {
+  constructor(layer) {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 160;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(160, 160);
+    for (let i = 0; i < image.data.length; i += 4) {
+      const v = Math.random() * 255;
+      image.data[i] = image.data[i + 1] = image.data[i + 2] = v;
+      image.data[i + 3] = 255;
     }
-
-    const best = axes.reduce((min, test) => (test.penetration < min.penetration ? test : min));
-    const normal = delta.dot(best.axis) < 0 ? best.axis.scale(-1) : best.axis;
-    return { colliding: true, penetration: best.penetration, normal, axes, separatingAxis };
+    ctx.putImageData(image, 0, 0);
+    layer.style.backgroundImage = `url(${canvas.toDataURL()})`;
   }
 }
 
-class Palette {
-  constructor(names) {
-    this.names = names;
-    this.values = {};
-    this.listeners = [];
-    this.refresh();
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => this.refresh());
-    new MutationObserver(() => this.refresh()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  }
-
-  refresh() {
-    const style = getComputedStyle(document.documentElement);
-    this.names.forEach(name => { this.values[name] = style.getPropertyValue("--" + name).trim(); });
-    this.listeners.forEach(listener => listener());
-  }
-
-  get(name) { return this.values[name]; }
-  onChange(listener) { this.listeners.push(listener); }
-}
-
-class CanvasSurface {
-  constructor(canvas, logicalWidth, logicalHeight) {
+class Ambient {
+  constructor(canvas, source) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.logicalWidth = logicalWidth;
-    this.logicalHeight = logicalHeight;
-    this.scale = 1;
-    this.listeners = [];
-    new ResizeObserver(() => this.resize()).observe(canvas);
-    this.resize();
-  }
-
-  resize() {
-    const width = this.canvas.clientWidth || this.logicalWidth;
-    const height = width * this.logicalHeight / this.logicalWidth;
-    const ratio = window.devicePixelRatio || 1;
-    this.canvas.width = Math.round(width * ratio);
-    this.canvas.height = Math.round(height * ratio);
-    this.scale = width / this.logicalWidth;
-    this.ctx.setTransform(ratio * this.scale, 0, 0, ratio * this.scale, 0, 0);
-    this.listeners.forEach(listener => listener());
-  }
-
-  onResize(listener) { this.listeners.push(listener); }
-
-  toLogical(clientX, clientY) {
-    const rect = this.canvas.getBoundingClientRect();
-    return new Vec2((clientX - rect.left) / this.scale, (clientY - rect.top) / this.scale);
-  }
-
-  clear(color) {
-    this.ctx.fillStyle = color;
-    this.ctx.fillRect(0, 0, this.logicalWidth, this.logicalHeight);
-  }
-
-  polygon(points) {
-    const ctx = this.ctx;
-    ctx.beginPath();
-    ctx.moveTo(points[0].x, points[0].y);
-    points.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
-    ctx.closePath();
-  }
-
-  grid(step, color, width) {
-    const ctx = this.ctx;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.beginPath();
-    for (let x = step; x < this.logicalWidth; x += step) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, this.logicalHeight);
-    }
-    for (let y = step; y < this.logicalHeight; y += step) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(this.logicalWidth, y);
-    }
-    ctx.stroke();
-  }
-}
-
-class SatSceneRenderer {
-  constructor(surface, palette) {
-    this.surface = surface;
-    this.palette = palette;
-  }
-
-  render(boxes, result, handleOf) {
-    const s = this.surface;
-    const p = this.palette;
-    s.clear(p.get("stage"));
-    s.grid(40, p.get("grid"), 1);
-    if (!result.colliding) this.drawSeparatingLine(result.axes[result.separatingAxis]);
-    boxes.forEach((box, i) => this.drawBox(box, p.get(i === 0 ? "signal" : "car"), i === 0 ? "A" : "B", handleOf(box)));
-    if (result.colliding) this.drawNormal(boxes[1], result);
-  }
-
-  drawBox(box, color, name, handle) {
-    const ctx = this.surface.ctx;
-    this.surface.polygon(box.corners());
-    ctx.globalAlpha = 0.16;
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    const edge = box.center.add(box.axis(0).scale(box.halfSize.x));
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(box.center.x, box.center.y);
-    ctx.lineTo(edge.x, edge.y);
-    ctx.lineTo(handle.x, handle.y);
-    const side = box.center.add(box.axis(1).scale(box.halfSize.y));
-    ctx.moveTo(box.center.x, box.center.y);
-    ctx.lineTo(side.x, side.y);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(handle.x, handle.y, 9, 0, Math.PI * 2);
-    ctx.fillStyle = this.palette.get("surface");
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = color;
-    ctx.font = "800 30px 'Archivo', Arial, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(name, box.center.x - box.axis(0).x * 22, box.center.y - box.axis(0).y * 22);
-  }
-
-  drawSeparatingLine(test) {
-    const ctx = this.surface.ctx;
-    const mid = test.maxA < test.minB ? (test.maxA + test.minB) / 2 : (test.maxB + test.minA) / 2;
-    const origin = test.axis.scale(mid);
-    const dir = test.axis.perpendicular().scale(2000);
-    ctx.save();
-    ctx.strokeStyle = this.palette.get("good");
-    ctx.lineWidth = 2;
-    ctx.setLineDash([10, 8]);
-    ctx.beginPath();
-    ctx.moveTo(origin.x - dir.x, origin.y - dir.y);
-    ctx.lineTo(origin.x + dir.x, origin.y + dir.y);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  drawNormal(box, result) {
-    const ctx = this.surface.ctx;
-    const from = box.center;
-    const to = from.add(result.normal.scale(Math.max(result.penetration, 14)));
-    const head = result.normal.scale(-10);
-    const wing = result.normal.perpendicular().scale(6);
-    ctx.strokeStyle = this.palette.get("bad");
-    ctx.fillStyle = this.palette.get("bad");
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(from.x, from.y);
-    ctx.lineTo(to.x, to.y);
-    ctx.stroke();
-    this.surface.polygon([to, to.add(head).add(wing), to.add(head).sub(wing)]);
-    ctx.fill();
-  }
-}
-
-class AxisProjectionView {
-  constructor(root, locale) {
-    this.locale = locale;
-    this.rows = locale.strings.axes.map(label => this.createRow(root, label));
-  }
-
-  relabel() {
-    this.locale.strings.axes.forEach((label, i) => { this.rows[i].name.textContent = label; });
-  }
-
-  createRow(root, label) {
-    const row = document.createElement("div");
-    row.className = "axis-row";
-    row.innerHTML = `<div class="axis-meta"><span>${label}</span><span data-value></span></div>
-      <div class="axis-track"><div class="axis-overlap"></div><div class="axis-bar a"></div><div class="axis-bar b"></div></div>`;
-    root.appendChild(row);
-    return {
-      row,
-      name: row.querySelector(".axis-meta span"),
-      value: row.querySelector("[data-value]"),
-      overlap: row.querySelector(".axis-overlap"),
-      a: row.querySelector(".axis-bar.a"),
-      b: row.querySelector(".axis-bar.b")
-    };
-  }
-
-  render(result) {
-    result.axes.forEach((test, i) => this.renderRow(this.rows[i], test));
-  }
-
-  renderRow(view, test) {
-    const min = Math.min(test.minA, test.minB);
-    const max = Math.max(test.maxA, test.maxB);
-    const pad = (max - min) * 0.08;
-    const toPercent = v => ((v - min + pad) / (max - min + pad * 2)) * 100;
-    const place = (element, from, to) => {
-      element.style.left = `${toPercent(from)}%`;
-      element.style.width = `${Math.max(toPercent(to) - toPercent(from), 0)}%`;
-    };
-
-    const separated = test.penetration <= 0;
-    view.row.classList.toggle("separating", separated);
-    const text = this.locale.strings;
-    view.value.textContent = separated ? `${text.gap} ${(-test.penetration).toFixed(1)}` : `${text.overlap} ${test.penetration.toFixed(1)}`;
-    place(view.a, test.minA, test.maxA);
-    place(view.b, test.minB, test.maxB);
-    view.overlap.hidden = separated;
-    if (!separated) place(view.overlap, Math.max(test.minA, test.minB), Math.min(test.maxA, test.maxB));
-  }
-}
-
-class SatReadout {
-  constructor(root, locale) {
-    this.locale = locale;
-    this.state = root.querySelector('[data-sat="state"]');
-    this.depth = root.querySelector('[data-sat="depth"]');
-    this.normal = root.querySelector('[data-sat="normal"]');
-  }
-
-  render(result) {
-    const text = this.locale.strings;
-    this.state.textContent = result.colliding ? text.collision : `${text.separated} ${text.axes[result.separatingAxis]}`;
-    this.state.className = "state " + (result.colliding ? "hit" : "free");
-    this.depth.textContent = result.colliding ? `${result.penetration.toFixed(1)} px` : "-";
-    this.normal.textContent = result.colliding ? `(${result.normal.x.toFixed(2)}, ${result.normal.y.toFixed(2)})` : "-";
-  }
-}
-
-class SatLab {
-  static HANDLE_DISTANCE = 28;
-
-  constructor(dom, palette, locale) {
-    this.canvas = dom.canvas;
-    this.surface = new CanvasSurface(dom.canvas, 800, 480);
-    this.renderer = new SatSceneRenderer(this.surface, palette);
-    this.projections = new AxisProjectionView(dom.axes, locale);
-    this.readout = new SatReadout(dom.readout, locale);
-    locale.onChange(() => {
-      this.projections.relabel();
-      this.draw();
-    });
-    this.drag = null;
-    this.reset();
-
-    this.canvas.addEventListener("pointerdown", event => this.onPointerDown(event));
-    this.canvas.addEventListener("pointermove", event => this.onPointerMove(event));
-    ["pointerup", "pointercancel"].forEach(type => this.canvas.addEventListener(type, () => this.onPointerUp()));
-    dom.resolveButton.addEventListener("click", () => this.resolve());
-    dom.resetButton.addEventListener("click", () => this.reset());
-    palette.onChange(() => this.draw());
-    this.surface.onResize(() => this.draw());
-  }
-
-  reset() {
-    this.boxes = [
-      new Obb2D(new Vec2(320, 250), new Vec2(120, 62), 0.35),
-      new Obb2D(new Vec2(500, 220), new Vec2(78, 78), -0.4)
-    ];
-    this.draw();
-  }
-
-  handleOf(box) {
-    return box.center.add(box.axis(0).scale(box.halfSize.x + SatLab.HANDLE_DISTANCE));
-  }
-
-  pick(point) {
-    for (const box of [...this.boxes].reverse()) {
-      if (this.handleOf(box).sub(point).length() < 18) return { box, mode: "rotate" };
-      if (box.contains(point)) return { box, mode: "move", offset: point.sub(box.center) };
-    }
-    return null;
-  }
-
-  onPointerDown(event) {
-    this.drag = this.pick(this.surface.toLogical(event.clientX, event.clientY));
-    if (!this.drag) return;
-    event.preventDefault();
-    this.canvas.setPointerCapture(event.pointerId);
-    this.canvas.classList.add("is-dragging");
-  }
-
-  onPointerMove(event) {
-    if (!this.drag) return;
-    const point = this.surface.toLogical(event.clientX, event.clientY);
-    const box = this.drag.box;
-    if (this.drag.mode === "move") {
-      const target = point.sub(this.drag.offset);
-      box.center = new Vec2(Math.max(0, Math.min(800, target.x)), Math.max(0, Math.min(480, target.y)));
-    } else {
-      const d = point.sub(box.center);
-      box.angle = Math.atan2(d.y, d.x);
-    }
-    this.draw();
-  }
-
-  onPointerUp() {
-    this.drag = null;
-    this.canvas.classList.remove("is-dragging");
-  }
-
-  resolve() {
-    const result = SatSolver.collide(this.boxes[0], this.boxes[1]);
-    if (!result.colliding) return;
-    this.boxes[1].center = this.boxes[1].center.add(result.normal.scale(result.penetration + 0.5));
-    this.draw();
-  }
-
-  draw() {
-    const result = SatSolver.collide(this.boxes[0], this.boxes[1]);
-    this.renderer.render(this.boxes, result, box => this.handleOf(box));
-    this.projections.render(result);
-    this.readout.render(result);
-  }
-}
-
-class Locale {
-  static STRINGS = {
-    en: {
-      axes: ["A · x axis", "A · y axis", "B · x axis", "B · y axis"],
-      collision: "Collision",
-      separated: "Separated on",
-      gap: "gap",
-      overlap: "overlap",
-      copied: "Address copied",
-      selected: "Address selected, press Ctrl+C to copy"
-    },
-    fr: {
-      axes: ["A · axe x", "A · axe y", "B · axe x", "B · axe y"],
-      collision: "Collision",
-      separated: "Séparés sur",
-      gap: "écart",
-      overlap: "recouvre",
-      copied: "Adresse copiée",
-      selected: "Adresse sélectionnée, copie-la avec Ctrl+C"
-    }
-  };
-
-  constructor(language) {
-    this.language = language;
-    this.listeners = [];
-  }
-
-  get strings() { return Locale.STRINGS[this.language]; }
-  onChange(listener) { this.listeners.push(listener); }
-
-  set(language) {
-    this.language = Locale.STRINGS[language] ? language : "en";
-    this.listeners.forEach(listener => listener(this.language));
-  }
-}
-
-class LanguagePreference {
-  static KEY = "codestar-language";
-
-  static load() {
-    try {
-      const saved = localStorage.getItem(LanguagePreference.KEY);
-      if (saved) return saved;
-    } catch (error) {
-      return LanguagePreference.fromBrowser();
-    }
-    return LanguagePreference.fromBrowser();
-  }
-
-  static fromBrowser() {
-    return (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en";
-  }
-
-  static save(language) {
-    try {
-      localStorage.setItem(LanguagePreference.KEY, language);
-    } catch (error) {
-      return;
-    }
-  }
-}
-
-class PageTranslator {
-  static ATTRIBUTES = ["alt", "aria-label"];
-
-  constructor(root) {
-    this.texts = [...root.querySelectorAll("[data-fr]")].map(el => ({ el, en: el.innerHTML, fr: el.dataset.fr }));
-    this.attributes = PageTranslator.ATTRIBUTES.flatMap(name =>
-      [...root.querySelectorAll(`[data-fr-${name}]`)].map(el => ({ el, name, en: el.getAttribute(name), fr: el.getAttribute(`data-fr-${name}`) }))
-    );
-  }
-
-  apply(language) {
-    const pick = entry => (language === "fr" ? entry.fr : entry.en);
-    this.texts.forEach(entry => { entry.el.innerHTML = pick(entry); });
-    this.attributes.forEach(entry => entry.el.setAttribute(entry.name, pick(entry)));
-    document.documentElement.lang = language;
-  }
-}
-
-class LanguageSwitch {
-  constructor(buttons, locale) {
-    buttons.forEach(button => button.addEventListener("click", () => {
-      LanguagePreference.save(button.dataset.lang);
-      locale.set(button.dataset.lang);
-    }));
-    locale.onChange(language => buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === language))));
-  }
-}
-
-class VisibleVideoPlayer {
-  constructor(videos, reduceMotion) {
-    this.reduceMotion = reduceMotion;
-    this.observer = new IntersectionObserver(entries => entries.forEach(entry => this.update(entry)), { threshold: 0.2 });
-    videos.forEach(video => this.observer.observe(video));
-  }
-
-  update(entry) {
-    const video = entry.target;
-    if (this.reduceMotion || !entry.isIntersecting) {
-      video.pause();
-      return;
-    }
-    video.play().catch(() => {});
-  }
-}
-
-class EmailCopier {
-  constructor(button, source, status, locale) {
     this.source = source;
-    this.status = status;
-    this.locale = locale;
-    button.addEventListener("click", () => this.copy());
-    locale.onChange(() => this.report(""));
   }
 
-  copy() {
-    const text = this.source.textContent.trim();
-    navigator.clipboard.writeText(text)
-      .then(() => this.report(this.locale.strings.copied))
-      .catch(() => this.selectFallback());
-  }
-
-  selectFallback() {
-    const range = document.createRange();
-    range.selectNodeContents(this.source);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    this.report(this.locale.strings.selected);
-  }
-
-  report(message) {
-    this.status.textContent = message;
+  paint() {
+    const s = this.source;
+    const ready = s.tagName === "VIDEO" ? s.readyState >= 2 : s.complete && s.naturalWidth > 0;
+    if (ready) this.ctx.drawImage(s, 0, 0, this.canvas.width, this.canvas.height);
   }
 }
 
-const locale = new Locale("en");
-const translator = new PageTranslator(document.body);
-locale.onChange(language => translator.apply(language));
-new LanguageSwitch([...document.querySelectorAll(".lang button")], locale);
+class Chapters {
+  constructor(sections, links, reduced) {
+    this.reduced = reduced;
+    this.links = links;
+    this.items = sections.map(section => {
+      const media = section.querySelector(".screen video, .screen img, .portrait img, [data-hero]");
+      const canvas = section.querySelector(".ambient");
+      return { section, media, ambient: canvas && media ? new Ambient(canvas, media) : null };
+    });
+    this.items.forEach(item => {
+      if (item.media && item.media.tagName === "IMG") item.media.addEventListener("load", () => item.ambient && item.ambient.paint());
+      if (item.media && item.media.tagName === "VIDEO") item.media.addEventListener("loadeddata", () => item.ambient && item.ambient.paint());
+    });
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => this.visibility(entry)), { threshold: [0, 0.35, 0.6] });
+    this.items.forEach(item => observer.observe(item.section));
+    this.active = null;
+    this.tick = 0;
+    requestAnimationFrame(() => this.loop());
+  }
 
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-new VisibleVideoPlayer([...document.querySelectorAll("video[data-autoplay]")], reduceMotion);
-new EmailCopier(document.getElementById("copy-email"), document.getElementById("email"), document.getElementById("copy-status"), locale);
+  item(section) {
+    return this.items.find(i => i.section === section);
+  }
 
-const palette = new Palette(["stage", "grid", "solid", "car", "signal", "good", "bad", "surface"]);
+  visibility(entry) {
+    const item = this.item(entry.target);
+    const video = item.media && item.media.tagName === "VIDEO" ? item.media : null;
+    if (entry.intersectionRatio >= 0.35) {
+      item.section.classList.add("in");
+      if (video && !this.reduced) video.play().catch(() => {});
+      if (item.ambient) item.ambient.paint();
+    } else if (video && !video.hasAttribute("data-hero")) {
+      video.pause();
+    }
+    if (entry.intersectionRatio >= 0.6) this.activate(item);
+  }
 
-new SatLab({
-  canvas: document.getElementById("sat-canvas"),
-  axes: document.getElementById("sat-axes"),
-  readout: document.querySelector(".readout"),
-  resolveButton: document.getElementById("sat-resolve"),
-  resetButton: document.getElementById("sat-reset")
-}, palette, locale);
+  activate(item) {
+    this.active = item;
+    const id = item.section.id;
+    this.links.forEach(link => link.classList.toggle("on", link.getAttribute("href") === `#${id}`));
+  }
 
-locale.set(LanguagePreference.load());
+  loop() {
+    this.tick++;
+    if (this.active && this.active.ambient && this.tick % 3 === 0 && !document.hidden) this.active.ambient.paint();
+    requestAnimationFrame(() => this.loop());
+  }
+}
+
+class CopyEmail {
+  constructor(language) {
+    document.querySelectorAll("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+      const status = document.querySelector("[data-status]");
+      try {
+        await navigator.clipboard.writeText("glegatpro@gmail.com");
+        status.textContent = language.text("copied");
+      } catch (error) {
+        status.textContent = language.text("failed");
+      }
+    }));
+  }
+}
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const language = new Language([...document.querySelectorAll(".lang button")]);
+new Grain(document.querySelector(".grain"));
+if (reduced) document.querySelectorAll("video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+new Chapters([...document.querySelectorAll(".hero, .chapter, .more, .finale")], [...document.querySelectorAll(".rail a")], reduced);
+new CopyEmail(language);
+}
 </script>
+</body>
+</html>
